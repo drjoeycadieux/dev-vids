@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nmap Technical Documentation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <h1>Nmap Docs</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#introduction" class="nav-link active">Introduction</a></li>
+                <li><a href="#installation" class="nav-link">Installation</a></li>
+                <li><a href="#basic-usage" class="nav-link">Basic Usage</a></li>
+                <li><a href="#scan-types" class="nav-link">Scan Types</a></li>
+                <li><a href="#target-specification" class="nav-link">Target Specification</a></li>
+                <li><a href="#port-scanning" class="nav-link">Port Scanning</a></li>
+                <li><a href="#version-detection" class="nav-link">Version Detection</a></li>
+                <li><a href="#os-detection" class="nav-link">OS Detection</a></li>
+                <li><a href="#nse-scripts" class="nav-link">NSE Scripts</a></li>
+                <li><a href="#output-formats" class="nav-link">Output Formats</a></li>
+                <li><a href="#performance-options" class="nav-link">Performance Options</a></li>
+                <li><a href="#examples" class="nav-link">Examples</a></li>
+                <li><a href="#best-practices" class="nav-link">Best Practices</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="content">
+            <header class="header">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <h1>Nmap Technical Documentation</h1>
+                <p class="subtitle">Network Exploration and Security Auditing</p>
+            </header>
+
+            <!-- Introduction Section -->
+            <section id="introduction" class="section">
+                <h2>Introduction to Nmap</h2>
+                <p><strong>Nmap</strong> (Network Mapper) is a free and open-source utility for network discovery and security auditing. It uses raw IP packets in novel ways to determine what hosts are available on the network, what services those hosts are offering, what operating systems they are running, and what type of firewalls or packet filters are in use.</p>
+                
+                <div class="info-box">
+                    <h3>Key Features</h3>
+                    <ul>
+                        <li>Host discovery - Identify hosts on a network</li>
+                        <li>Port scanning - Enumerate open ports on hosts</li>
+                        <li>Version detection - Determine application/version info</li>
+                        <li>OS detection - Identify operating systems</li>
+                        <li>Scriptable interaction - Nmap Scripting Engine (NSE)</li>
+                        <li>Flexible output formats - Multiple output options</li>
+                    </ul>
+                </div>
+
+                <div class="warning-box">
+                    <strong>⚠️ Legal Notice:</strong> Only scan networks and systems you own or have explicit permission to test. Unauthorized scanning may be illegal.
+                </div>
+            </section>
+
+            <!-- Installation Section -->
+            <section id="installation" class="section">
+                <h2>Installation</h2>
+                
+                <h3>Linux</h3>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>Debian/Ubuntu</span>
+                        <button class="copy-btn">Copy</button>
+                    </div>
+                    <pre><code>sudo apt update
+sudo apt install nmap</code></pre>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>RHEL/CentOS/Fedora</span>
+                        <button class="copy-btn">Copy</button>
+                    </div>
+                    <pre><code>sudo dnf install nmap
+# or
+sudo yum install nmap</code></pre>
+                </div>
+
+                <h3>macOS</h3>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>Homebrew</span>
+                        <button class="copy-btn">Copy</button>
+                    </div>
+                    <pre><code>brew install nmap</code></pre>
+                </div>
+
+                <h3>Windows</h3>
+                <p>Download the installer from the official website:</p>
+                <a href="https://nmap.org/download.html" target="_blank" class="external-link">https://nmap.org/download.html</a>
+
+                <h3>Verify Installation</h3>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>Check Version</span>
+                        <button class="copy-btn">Copy</button>
+                    </div>
+                    <pre><code>nmap --version</code></pre>
+                </div>
+            </section>
+
+            <!-- Basic Usage Section -->
+            <section id="basic-usage" class="section">
+                <h2>Basic Usage</h2>
+                
+                <h3>Syntax</h3>
+                <div class="code-block">
+                    <pre><code>nmap [Scan Type] [Options] {target specification}</code></pre>
+                </div>
+
+                <h3>Simple Scan</h3>
+                <p>The most basic scan against a single host:</p>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>Basic Host Scan</span>
+                        <button class="copy-btn">Copy</button>
+                    </div>
+                    <pre><code>nmap 192.168.1.1</code></pre>
+                </div>
+
+                <h3>Scan with Verbosity</h3>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>Verbose Output</span>
+                        <button class="copy-btn">Copy</button>
+                    </div>
+                    <pre><code>nmap -v 192.168.1.1</code></pre>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Option</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>-v</code></td>
+                            <td>Increase verbosity level</td>
+                        </tr>
+                        <tr>
+                            <td><code>-vv</code></td>
+                            <td>Even more verbose</td>
+                        </tr>
+                        <tr>
+                            <td><code>-d</code></td>
+                            <td>Enable debugging</td>
+                        </tr>
+                        <tr>
+                            <td><code>--version</code></td>
+                            <td>Display version information</td>
+                        </tr>
+                        <tr>
+                            <td><code>-h</code></td>
+                            <td>Show help message</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Scan Types Section -->
+            <section id="scan-types" class="section">
+                <h2>Scan Types</h2>
+                
+                <h3>TCP Connect Scan (-sT)</h3>
+                <p>The default TCP scan type when an unprivileged user runs Nmap. It completes the full TCP three-way handshake.</p>
+                <div class="code-block">
+                    <pre><code>nmap -sT target.com</code></pre>
+                </div>
+
+                <h3>SYN Scan (-sS)</h3>
+                <p>Also known as "half-open" scanning. Sends SYN packets and waits for responses without completing the connection. Requires root privileges.</p>
+                <div class="code-block">
+                    <pre><code>sudo nmap -sS target.com</code></pre>
+                </div>
+
+                <h3>UDP Scan (-sU)</h3>
+                <p>Scans UDP ports. Slower than TCP scanning but essential for finding UDP services.</p>
+                <div class="code-block">
+                    <pre><code>sudo nmap -sU target.com</code></pre>
+                </div>
+
+                <h3>Ping Scan (-sn)</h3>
+                <p>Host discovery only. No port scanning performed.</p>
+                <div class="code-block">
+                    <pre><code>nmap -sn 192.168.1.0/24</code></pre>
+                </div>
+
+                <h3>NULL, FIN, Xmas Scans</h3>
+                <p>Stealth scan types that manipulate TCP flags:</p>
+                <div class="code-block">
+                    <pre><code>nmap -sN target.com    # NULL scan (no flags)
+nmap -sF target.com    # FIN scan (FIN flag)
+nmap -sX target.com    # Xmas scan (FIN, PSH, URG)</code></pre>
+                </div>
+
+                <div class="tip-box">
+                    <strong>💡 Tip:</strong> SYN scan (-sS) is the most popular scan type as it's fast, stealthy, and works against any compliant TCP stack.
+                </div>
+            </section>
+
+            <!-- Target Specification Section -->
+            <section id="target-specification" class="section">
+                <h2>Target Specification</h2>
+                
+                <h3>Single Host</h3>
+                <div class="code-block">
+                    <pre><code>nmap 192.168.1.1
+nmap scanme.nmap.org</code></pre>
+                </div>
+
+                <h3>Multiple Hosts</h3>
+                <div class="code-block">
+                    <pre><code>nmap 192.168.1.1 192.168.1.2 192.168.1.3
+nmap target1.com target2.com</code></pre>
+                </div>
+
+                <h3>CIDR Notation</h3>
+                <div class="code-block">
+                    <pre><code>nmap 192.168.1.0/24    # 256 hosts
+nmap 10.0.0.0/16       # 65,536 hosts</code></pre>
+                </div>
+
+                <h3>Range Notation</h3>
+                <div class="code-block">
+                    <pre><code>nmap 192.168.1.1-50    # IPs 1 through 50
+nmap 192.168.1-5.1     # 192.168.1.1 through 192.168.5.1</code></pre>
+                </div>
+
+                <h3>Exclude Hosts</h3>
+                <div class="code-block">
+                    <pre><code>nmap 192.168.1.0/24 --exclude 192.168.1.1
+nmap 192.168.1.0/24 --excludefile exclude.txt</code></pre>
+                </div>
+
+                <h3>Input from File</h3>
+                <div class="code-block">
+                    <pre><code>nmap -iL targets.txt</code></pre>
+                </div>
+            </section>
+
+            <!-- Port Scanning Section -->
+            <section id="port-scanning" class="section">
+                <h2>Port Scanning</h2>
+                
+                <h3>Specific Ports</h3>
+                <div class="code-block">
+                    <pre><code>nmap -p 80 target.com          # Single port
+nmap -p 80,443 target.com      # Multiple ports
+nmap -p 1-1000 target.com      # Port range
+nmap -p- target.com            # All 65535 ports</code></pre>
+                </div>
+
+                <h3>Common Ports</h3>
+                <div class="code-block">
+                    <pre><code>nmap --top-ports 10 target.com    # Top 10 ports
+nmap --top-ports 100 target.com   # Top 100 ports</code></pre>
+                </div>
+
+                <h3>Port States</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>State</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Open</strong></td>
+                            <td>Application is accepting connections</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Closed</strong></td>
+                            <td>No application listening</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Filtered</strong></td>
+                            <td>Firewall blocking probes</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Unfiltered</strong></td>
+                            <td>Port responds but state unknown</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Open|Filtered</strong></td>
+                            <td>Cannot determine if open or filtered</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Closed|Filtered</strong></td>
+                            <td>Cannot determine if closed or filtered</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Fast Scan</h3>
+                <div class="code-block">
+                    <pre><code>nmap -F target.com    # Scan top 100 ports</code></pre>
+                </div>
+            </section>
+
+            <!-- Version Detection Section -->
+            <section id="version-detection" class="section">
+                <h2>Version Detection</h2>
+                
+                <p>Nmap can probe open ports to determine what service and version is running.</p>
+
+                <h3>Basic Version Detection</h3>
+                <div class="code-block">
+                    <pre><code>nmap -sV target.com</code></pre>
+                </div>
+
+                <h3>Intense Version Detection</h3>
+                <div class="code-block">
+                    <pre><code>nmap -sV --version-intensity 5 target.com</code></pre>
+                </div>
+
+                <h3>Version Detection with Specific Ports</h3>
+                <div class="code-block">
+                    <pre><code>nmap -sV -p 80,443 target.com</code></pre>
+                </div>
+
+                <h3>All Version Detection Options</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Option</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>-sV</code></td>
+                            <td>Probe open ports for service/version info</td>
+                        </tr>
+                        <tr>
+                            <td><code>--version-intensity &lt;level&gt;</code></td>
+                            <td>Set intensity level (0-5)</td>
+                        </tr>
+                        <tr>
+                            <td><code>--version-light</code></td>
+                            <td>Light mode (intensity 2)</td>
+                        </tr>
+                        <tr>
+                            <td><code>--version-all</code></td>
+                            <td>Trial every probe (intensity 9)</td>
+                        </tr>
+                        <tr>
+                            <td><code>--version-trace</code></td>
+                            <td>Show version scan details</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- OS Detection Section -->
+            <section id="os-detection" class="section">
+                <h2>OS Detection</h2>
+                
+                <p>Nmap analyzes TCP/IP stack behavior to identify the operating system.</p>
+
+                <h3>Basic OS Detection</h3>
+                <div class="code-block">
+                    <pre><code>sudo nmap -O target.com</code></pre>
+                </div>
+
+                <h3>Aggressive Scan (OS + Version + Script + Traceroute)</h3>
+                <div class="code-block">
+                    <pre><code>sudo nmap -A target.com</code></pre>
+                </div>
+
+                <h3>OS Detection with Specific Options</h3>
+                <div class="code-block">
+                    <pre><code>sudo nmap -O --osscan-guess target.com
+sudo nmap -O --osscan-limit target.com</code></pre>
+                </div>
+
+                <div class="warning-box">
+                    <strong>⚠️ Note:</strong> OS detection requires root/administrator privileges and works best when at least one open and one closed port are found.
+                </div>
+            </section>
+
+            <!-- NSE Scripts Section -->
+            <section id="nse-scripts" class="section">
+                <h2>Nmap Scripting Engine (NSE)</h2>
+                
+                <p>NSE allows users to write and share scripts for advanced network discovery and vulnerability detection.</p>
+
+                <h3>Run Default Scripts</h3>
+                <div class="code-block">
+                    <pre><code>nmap -sC target.com
+# or
+nmap --script=default target.com</code></pre>
+                </div>
+
+                <h3>Specific Script Categories</h3>
+                <div class="code-block">
+                    <pre><code>nmap --script=auth target.com      # Authentication
+nmap --script=broadcast target.com   # Broadcast discovery
+nmap --script=dos target.com         # DoS detection
+nmap --script=exploit target.com     # Exploitation
+nmap --script=vuln target.com        # Vulnerability detection
+nmap --script=discovery target.com   # Service discovery</code></pre>
+                </div>
+
+                <h3>Specific Scripts</h3>
+                <div class="code-block">
+                    <pre><code>nmap --script=http-title target.com
+nmap --script=ssl-heartbleed target.com
+nmap --script=smb-vuln-ms17-010 target.com</code></pre>
+                </div>
+
+                <h3>Multiple Scripts</h3>
+                <div class="code-block">
+                    <pre><code>nmap --script=http-title,http-headers target.com
+nmap --script="not brute-force" target.com</code></pre>
+                </div>
+
+                <h3>Script Arguments</h3>
+                <div class="code-block">
+                    <pre><code>nmap --script http-userdir-enum --script-args http-userdir-enum.userdb=/path/to/users.txt target.com</code></pre>
+                </div>
+
+                <h3>Update NSE Database</h3>
+                <div class="code-block">
+                    <pre><code>nmap --script-updatedb</code></pre>
+                </div>
+
+                <div class="tip-box">
+                    <strong>💡 Tip:</strong> Browse available scripts in <code>/usr/share/nmap/scripts/</code> or visit the <a href="https://nmap.org/nsedoc/" target="_blank">NSE Documentation</a>.
+                </div>
+            </section>
+
+            <!-- Output Formats Section -->
+            <section id="output-formats" class="section">
+                <h2>Output Formats</h2>
+                
+                <h3>Normal Output</h3>
+                <div class="code-block">
+                    <pre><code>nmap -oN output.txt target.com</code></pre>
+                </div>
+
+                <h3>XML Output</h3>
+                <div class="code-block">
+                    <pre><code>nmap -oX output.xml target.com</code></pre>
+                </div>
+
+                <h3>Grepable Output</h3>
+                <div class="code-block">
+                    <pre><code>nmap -oG output.gnmap target.com</code></pre>
+                </div>
+
+                <h3>All Formats at Once</h3>
+                <div class="code-block">
+                    <pre><code>nmap -oA scan_results target.com
+# Creates: scan_results.nmap, scan_results.xml, scan_results.gnmap</code></pre>
+                </div>
+
+                <h3>Append to Existing Files</h3>
+                <div class="code-block">
+                    <pre><code>nmap --append-output -oN output.txt target.com</code></pre>
+                </div>
+
+                <h3>Verbosity and Debugging</h3>
+                <div class="code-block">
+                    <pre><code>nmap -v target.com        # Verbose
+nmap -vv target.com       # More verbose
+nmap -d target.com        # Debug
+nmap -dd target.com       # More debug</code></pre>
+                </div>
+            </section>
+
+            <!-- Performance Options Section -->
+            <section id="performance-options" class="section">
+                <h2>Performance Options</h2>
+                
+                <h3>Timing Templates</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Template</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>-T0</code></td>
+                            <td>Paranoid (very slow, IDS evasion)</td>
+                        </tr>
+                        <tr>
+                            <td><code>-T1</code></td>
+                            <td>Sneaky (slow, IDS evasion)</td>
+                        </tr>
+                        <tr>
+                            <td><code>-T2</code></td>
+                            <td>Polite (slower, reduces bandwidth)</td>
+                        </tr>
+                        <tr>
+                            <td><code>-T3</code></td>
+                            <td>Normal (default)</td>
+                        </tr>
+                        <tr>
+                            <td><code>-T4</code></td>
+                            <td>Aggressive (faster, assumes good network)</td>
+                        </tr>
+                        <tr>
+                            <td><code>-T5</code></td>
+                            <td>Insane (very fast, may miss results)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Advanced Performance Options</h3>
+                <div class="code-block">
+                    <pre><code>nmap --min-rate 100 target.com        # Minimum packet rate
+nmap --max-rate 500 target.com        # Maximum packet rate
+nmap --min-parallelism 10 target.com  # Minimum parallel probes
+nmap --max-parallelism 50 target.com  # Maximum parallel probes
+nmap --host-timeout 30m target.com    # Timeout per host
+nmap --scan-delay 1s target.com       # Delay between probes
+nmap --max-retries 3 target.com       # Maximum retries</code></pre>
+                </div>
+
+                <div class="tip-box">
+                    <strong>💡 Tip:</strong> Use <code>-T4</code> for faster scans on reliable networks, but be aware it may trigger IDS/IPS alerts.
+                </div>
+            </section>
+
+            <!-- Examples Section -->
+            <section id="examples" class="section">
+                <h2>Practical Examples</h2>
+                
+                <h3>Quick Network Discovery</h3>
+                <div class="code-block">
+                    <pre><code># Find all live hosts in subnet
+nmap -sn 192.168.1.0/24</code></pre>
+                </div>
+
+                <h3>Comprehensive Port Scan</h3>
+                <div class="code-block">
+                    <pre><code># Scan all ports with version detection
+nmap -p- -sV -T4 target.com</code></pre>
+                </div>
+
+                <h3>Vulnerability Assessment</h3>
+                <div class="code-block">
+                    <pre><code># Run vulnerability scripts
+nmap -sV --script=vuln target.com</code></pre>
+                </div>
+
+                <h3>Web Server Analysis</h3>
+                <div class="code-block">
+                    <pre><code># Analyze web servers
+nmap -p 80,443 -sV --script=http-* target.com</code></pre>
+                </div>
+
+                <h3>Firewall Evasion</h3>
+                <div class="code-block">
+                    <pre><code># Fragment packets, decoy addresses
+nmap -f -D RND:10 target.com</code></pre>
+                </div>
+
+                <h3>Service Enumeration</h3>
+                <div class="code-block">
+                    <pre><code># Full service enumeration
+nmap -sV -sC -O -A target.com</code></pre>
+                </div>
+
+                <h3>UDP Service Discovery</h3>
+                <div class="code-block">
+                    <pre><code># Scan common UDP ports
+nmap -sU --top-ports 20 target.com</code></pre>
+                </div>
+
+                <h3>Save and Compare Scans</h3>
+                <div class="code-block">
+                    <pre><code># Save in all formats
+nmap -oA baseline_scan target.com
+
+# Later compare with previous scan
+ndiff baseline_scan.xml new_scan.xml</code></pre>
+                </div>
+            </section>
+
+            <!-- Best Practices Section -->
+            <section id="best-practices" class="section">
+                <h2>Best Practices</h2>
+                
+                <div class="info-box">
+                    <h3>Legal and Ethical Considerations</h3>
+                    <ul>
+                        <li>✓ Only scan systems you own or have written permission to test</li>
+                        <li>✓ Understand your organization's security policies</li>
+                        <li>✓ Document all scanning activities</li>
+                        <li>✓ Be aware of local laws regarding network scanning</li>
+                    </ul>
+                </div>
+
+                <h3>Scanning Recommendations</h3>
+                <ul>
+                    <li><strong>Start small:</strong> Begin with limited scans before comprehensive assessments</li>
+                    <li><strong>Use appropriate timing:</strong> Adjust -T values based on network conditions</li>
+                    <li><strong>Save your results:</strong> Always use -oA to preserve scan data</li>
+                    <li><strong>Regular scanning:</strong> Perform periodic scans to track changes</li>
+                    <li><strong>Combine techniques:</strong> Use multiple scan types for complete picture</li>
+                </ul>
+
+                <h3>Performance Tips</h3>
+                <ul>
+                    <li>Use <code>--top-ports</code> for quick assessments</li>
+                    <li>Exclude known hosts with <code>--exclude</code></li>
+                    <li>Adjust parallelism for large networks</li>
+                    <li>Consider network impact before aggressive scans</li>
+                </ul>
+
+                <h3>Common Pitfalls</h3>
+                <div class="warning-box">
+                    <ul>
+                        <li>✗ Scanning without authorization</li>
+                        <li>✗ Using aggressive settings on production systems</li>
+                        <li>✗ Ignoring rate limits and causing DoS</li>
+                        <li>✗ Not documenting scan parameters</li>
+                        <li>✗ Assuming filtered means secure</li>
+                    </ul>
+                </div>
+
+                <h3>Additional Resources</h3>
+                <ul>
+                    <li><a href="https://nmap.org/book/" target="_blank">Official Nmap Book</a></li>
+                    <li><a href="https://nmap.org/nsedoc/" target="_blank">NSE Documentation</a></li>
+                    <li><a href="https://nmap.org/man/" target="_blank">Nmap Manual Pages</a></li>
+                    <li><a href="https://secwiki.org/w/Nmap" target="_blank">SecWiki Nmap Guide</a></li>
+                </ul>
+            </section>
+
+            <footer class="footer">
+                <p>Nmap Technical Documentation | Built with HTML, CSS & JavaScript</p>
+                <p>For educational purposes. Always scan responsibly and legally.</p>
+            </footer>
+        </main>
+    </div>
+
+    <button class="scroll-top" id="scrollTop">↑</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
